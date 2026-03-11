@@ -26,6 +26,15 @@ if (isset($_GET['location']) && $_GET['location'] != ""){
             p span{
                 font-weight: bold;
             }
+            .weather-icon{
+                background-color: #4A90E2;
+                width: fit-content;
+                border-radius: 50%;
+            }
+            .weather-icon img{
+                width: 80px;
+                height: auto;
+            }
         </style>
     </head>
     <body>
@@ -43,14 +52,14 @@ if (isset($_GET['location']) && $_GET['location'] != ""){
 
         <p>Showing weather results for <span><?php echo $data['name']; ?>, <?php echo $data['sys']['country']; ?></span></p>
 
-        <img src="https://openweathermap.org/img/wn/04d@2x.png" alt="weather icon" width="80px">
+        <div class="weather-icon"><img src="https://openweathermap.org/img/wn/<?php echo $data['weather'][0]['icon'] ?>@2x.png" alt="weather icon"></div>
 
         <p><span><?php echo $data['weather'][0]['main']; ?></span> (<?php echo $data['weather'][0]['description']; ?>)<p>
 
         <p>Min Temperature: <span><?php echo $data['main']['temp_min']; ?> K</span>, Max Temperature: <span><?php echo $data['main']['temp_max']; ?> K<span><p>
 
         <p>Feels Like: <span><?php echo $data['main']['feels_like']; ?> K</span><p>
-            
+
         <p>Humidity: <span><?php echo $data['main']['humidity']; ?> %</span><p>
 
         <?php
