@@ -56,11 +56,11 @@ if (isset($_GET['location']) && $_GET['location'] != ""){
 
         <p><span><?php echo $data['weather'][0]['main']; ?></span> (<?php echo $data['weather'][0]['description']; ?>)<p>
 
-        <p>Min Temperature: <span><?php echo $data['main']['temp_min']; ?> K</span>, Max Temperature: <span><?php echo $data['main']['temp_max']; ?> K<span><p>
+        <p>Min Temperature: <span><?php echo round($data['main']['temp_min'] - 273.15, 2); ?> °C</span>, Max Temperature: <span><?php echo round($data['main']['temp_max'] - 273.15, 2); ?> °C<span><p>
 
-        <p>Feels Like: <span><?php echo $data['main']['feels_like']; ?> K</span><p>
+        <p>Feels Like: <span><?php echo round($data['main']['feels_like'] - 273.15, 2); ?> °C</span><p>
 
-        <p>Humidity: <span><?php echo $data['main']['humidity']; ?> %</span><p>
+        <p>Humidity: <span><?php echo $data['main']['humidity']; ?>%</span><p>
 
         <?php
         } ?>
